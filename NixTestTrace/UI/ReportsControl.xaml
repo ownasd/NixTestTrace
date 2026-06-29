@@ -1,0 +1,69 @@
+<UserControl x:Class="NixTestTrace.UI.ReportsControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top Filter Bar -->
+        <Border Grid.Row="0" Background="#1E293B" CornerRadius="8" Padding="15" Margin="0,0,0,20">
+            <WrapPanel VerticalAlignment="Center">
+                <StackPanel Margin="0,0,20,0">
+                    <TextBlock Text="From Date" Foreground="#94A3B8" Margin="0,0,0,5"/>
+                    <DatePicker x:Name="dpFrom" Width="140" />
+                </StackPanel>
+
+                <StackPanel Margin="0,0,20,0">
+                    <TextBlock Text="To Date" Foreground="#94A3B8" Margin="0,0,0,5"/>
+                    <DatePicker x:Name="dpTo" Width="140" />
+                </StackPanel>
+
+                <StackPanel Margin="0,0,20,0">
+                    <TextBlock Text="Status Filter" Foreground="#94A3B8" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="cmbStatus" Width="120" SelectedIndex="0">
+                        <ComboBoxItem Content="All" />
+                        <ComboBoxItem Content="OK" />
+                        <ComboBoxItem Content="NG" />
+                    </ComboBox>
+                </StackPanel>
+
+                <Button Content="Load Report" Background="#38BDF8" Foreground="White" Width="120" Height="35" Margin="0,15,20,0" Cursor="Hand" Click="Load_Click"/>
+                <Button Content="Export to CSV" Background="#10B981" Foreground="White" Width="120" Height="35" Margin="0,15,0,0" Cursor="Hand" Click="Export_Click"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- Data Grid -->
+        <Border Grid.Row="1" Background="#1E293B" CornerRadius="8" Padding="15">
+            <DataGrid x:Name="dgReport" AutoGenerateColumns="False" IsReadOnly="True" 
+                      Background="#0F172A" RowBackground="#1E293B" AlternatingRowBackground="#0F172A"
+                      Foreground="#E2E8F0" BorderThickness="0" HeadersVisibility="Column" GridLinesVisibility="None">
+                <DataGrid.Resources>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#334155" />
+                        <Setter Property="Foreground" Value="White" />
+                        <Setter Property="Padding" Value="10" />
+                        <Setter Property="FontWeight" Value="Bold" />
+                    </Style>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="Padding" Value="10,5" />
+                        <Setter Property="BorderThickness" Value="0" />
+                    </Style>
+                </DataGrid.Resources>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50" />
+                    <DataGridTextColumn Header="Tested At" Binding="{Binding TestedAt}" Width="150" />
+                    <DataGridTextColumn Header="MAC ID" Binding="{Binding MacId}" Width="160" />
+                    <DataGridTextColumn Header="Serial No" Binding="{Binding DeviceSerialNo}" Width="120" />
+                    <DataGridTextColumn Header="Testing QR" Binding="{Binding TestingQR}" Width="120" />
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="80" />
+                    <DataGridTextColumn Header="Defect Details" Binding="{Binding DefectDetails}" Width="*" />
+                    <DataGridTextColumn Header="Operator" Binding="{Binding Operator}" Width="100" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+    </Grid>
+</UserControl>

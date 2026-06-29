@@ -1,0 +1,80 @@
+<UserControl x:Class="NixTestTrace.UI.ScanControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <!-- Main Content Area taken from previous MainWindow -->
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="400" />
+            <ColumnDefinition Width="20" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Scanning Panel -->
+        <Border Grid.Column="0" Background="#1E293B" CornerRadius="8" Padding="20">
+            <StackPanel>
+                <TextBlock Text="Scan Unit" FontSize="18" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,10"/>
+                <Border Height="1" Background="#334155" Margin="0,0,0,20" />
+
+                <!-- Step Indicators -->
+                <Border x:Name="bdStep1" CornerRadius="4" Padding="10" Margin="0,0,0,10" Background="#334155">
+                    <TextBlock x:Name="lblStep1" Text="Step 1: Scan MAC ID" FontWeight="Bold" Foreground="White" />
+                </Border>
+
+                <Border x:Name="bdStep2" CornerRadius="4" Padding="10" Margin="0,0,0,10" Background="#1E293B">
+                    <TextBlock x:Name="lblStep2" Text="Step 2: Scan Serial No Qr" Foreground="#94A3B8" />
+                </Border>
+
+                <Border x:Name="bdStep3" CornerRadius="4" Padding="10" Margin="0,0,0,20" Background="#1E293B">
+                    <TextBlock x:Name="lblStep3" Text="Step 3: Scan Testing Qr / Defect Details" Foreground="#94A3B8" />
+                </Border>
+
+                <TextBlock x:Name="lblPrompt" Text="▶ Scan MAC ID now:" FontSize="16" Foreground="#38BDF8" Margin="0,0,0,10"/>
+                
+                <TextBox x:Name="txtScan" FontSize="20" FontWeight="Bold" Height="45" VerticalContentAlignment="Center" Background="#0F172A" Foreground="White" KeyDown="txtScan_KeyDown" />
+
+                <Border Margin="0,20,0,0" Padding="15" CornerRadius="4" Background="#0F172A">
+                    <TextBlock x:Name="lblStatus" Text="Ready" TextWrapping="Wrap" Foreground="#94A3B8" FontSize="14" />
+                </Border>
+                
+                <Button x:Name="btnReset" Content="Reset Current Scan" Margin="0,20,0,0" Height="40" Background="#334155" Foreground="White" BorderThickness="0" Cursor="Hand" Click="btnReset_Click" />
+            </StackPanel>
+        </Border>
+
+        <!-- Right Historical Logs Panel -->
+        <Border Grid.Column="2" Background="#1E293B" CornerRadius="8" Padding="20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                
+                <TextBlock Text="Recent Testing Logs" FontSize="18" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,10"/>
+                <Border Height="1" Background="#334155" Margin="0,0,0,20" VerticalAlignment="Bottom" />
+
+                <DataGrid x:Name="dgLogs" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" 
+                          Background="#0F172A" RowBackground="#1E293B" AlternatingRowBackground="#0F172A"
+                          Foreground="#E2E8F0" BorderThickness="0" HeadersVisibility="Column" GridLinesVisibility="None">
+                    <DataGrid.Resources>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#334155" />
+                            <Setter Property="Foreground" Value="White" />
+                            <Setter Property="Padding" Value="10" />
+                            <Setter Property="FontWeight" Value="Bold" />
+                        </Style>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="Padding" Value="10,5" />
+                            <Setter Property="BorderThickness" Value="0" />
+                        </Style>
+                    </DataGrid.Resources>
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Time" Binding="{Binding TestedAt}" Width="140" />
+                        <DataGridTextColumn Header="MAC ID" Binding="{Binding MacId}" Width="*" />
+                        <DataGridTextColumn Header="Serial No" Binding="{Binding DeviceSerialNo}" Width="120" />
+                        <DataGridTextColumn Header="Test Status" Binding="{Binding Status}" Width="80" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,12 @@
+# .NET Core / WPF
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Custom output
+Output/
+Output.zip
+publish/
+SingleExeBuild/
